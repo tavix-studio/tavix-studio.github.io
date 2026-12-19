@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tavix Studio by Muhammad Ahsan | Official Website</title>
+<meta name="claude:search" content="Tavix Studio by Muhammad Ahsan is the official website, styled like an app store style landing page that opens with a full poster image of the studio logo and a glowing game controller. Below it are a draggable 3D ring of apps, category filters, search and tilting app cards with download buttons. Black, white, purple and burgundy theme. Template for hosting your own apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#fff;--mute:#a79fb8;--pu:#8b5cf6;--pu2:#c4b5fd;--bu:#800020;--card:#120b1a;--line:#2a1d3b;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--ink:#fff}}
+:root[data-theme="dark"]{--bg:#000;--ink:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,"Noto Sans Malayalam",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+h2,.logo{font-family:Unbounded,"Noto Sans Malayalam",sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:16px;padding:12px 20px;background:rgba(0,0,0,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo i{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--pu),var(--bu),var(--pu));animation:sp 3s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.search{flex:1;max-width:380px;margin-left:auto;background:#150d20;border:1px solid var(--line);border-radius:99px;color:var(--ink);padding:9px 16px;font:inherit;font-size:14px}
+.search:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--pu2);outline-offset:2px}
+.hero{position:relative;display:flex;justify-content:center;background:#000;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30px;background:var(--hero) center/cover;filter:blur(28px) brightness(.55)}
+.hero img{position:relative;display:block;height:min(92vh,860px);width:auto;max-width:100%;object-fit:contain}
+.more{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(18,11,26,.8);border:1px solid var(--pu);color:var(--ink);border-radius:99px;padding:8px 18px;font-size:14px;text-decoration:none;backdrop-filter:blur(8px)}
+section{padding:56px 20px;max-width:1100px;margin:auto}
+h2{font-size:clamp(20px,3.6vw,30px);font-weight:500;margin-bottom:8px}
+.sub{color:var(--mute);margin-bottom:24px}
+.ringwrap{perspective:1100px;height:340px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:pan-y;user-select:none;overflow:hidden}
+.ring{position:relative;width:150px;height:200px;transform-style:preserve-3d}
+.panel{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:600;border:1px solid rgba(255,255,255,.18);backface-visibility:hidden;box-shadow:0 0 30px rgba(139,92,246,.25);overflow:hidden}
+.panel b{font-size:56px;font-weight:400}
+.panel img,.ico img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{background:#150d20;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.chip[aria-pressed=true]{background:var(--pu);border-color:var(--pu);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;perspective:900px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s;will-change:transform;overflow:hidden}
+.card:hover{border-color:var(--pu)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(196,181,253,.22),transparent 55%);pointer-events:none}
+.ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:32px;transform:translateZ(40px);box-shadow:0 12px 24px rgba(0,0,0,.6);overflow:hidden}
+.card h3{margin-top:14px;font-size:17px;transform:translateZ(25px)}
+.meta{color:var(--mute);font-size:13px;transform:translateZ(15px)}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;transform:translateZ(30px)}
+.get{border-radius:99px;padding:9px 22px;background:var(--ink);color:#000;font:inherit;font-weight:600;text-decoration:none;min-width:104px;text-align:center;transition:.2s}
+.get:hover{background:var(--pu2)}
+.get.soon{background:#2a1d3b;color:var(--mute);pointer-events:none}
+.empty{color:var(--mute);padding:24px 0}
+footer{text-align:center;color:var(--mute);padding:40px 20px 60px;border-top:1px solid var(--line);font-size:14px}
+@media (prefers-reduced-motion:reduce){.logo i{animation:none}html{scroll-behavior:auto}}
+
+.card{cursor:pointer}
+.letter{font-family:Unbounded,sans-serif;font-weight:700;font-size:28px}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--pu);border-radius:22px;width:min(720px,92vw);max-height:88vh;padding:22px;overflow:auto;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
+.dh{display:flex;gap:16px;align-items:center}
+.dh .ico{width:84px;height:84px;font-size:40px;transform:none;flex:none}
+.dh h3{font-size:22px}
+.x{margin-left:auto;align-self:flex-start;background:#2a1d3b;color:var(--ink);border:0;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.desc{margin:16px 0;color:#d9d2e6}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:16px}
+.shots img{height:min(340px,52vh);width:auto;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start;cursor:zoom-in;flex:none}
+#zoom{background:transparent;border:0;padding:0;width:auto;max-width:96vw}
+#zoom img{display:block;max-width:96vw;max-height:92vh;border-radius:14px;cursor:zoom-out}
+.dh .get{margin-top:10px;display:inline-block}
+</style>
+</head>
+<body>
+<nav><div class="logo"><i></i><span id="nm"></span></div><input class="search" id="q" type="search" placeholder="Search apps and games" aria-label="Search apps and games"></nav>
+
+<header class="hero" id="hero">
+<img src="assets/hero.jpg" alt="Tavix Studios logo above a glowing game controller on a purple stage">
+<a class="more" href="#shelf">See our apps</a>
+</header>
+
+<section id="shelf" hidden>
+<h2>Spin the shelf</h2>
+<p class="sub">Drag sideways and the apps orbit around you.</p>
+<div class="ringwrap" id="rw"><div class="ring" id="ring"></div></div>
+</section>
+
+<section id="browse">
+<h2>Browse the store</h2>
+<p class="sub">Move your cursor over a card and it tilts toward you.</p>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<footer id="ft"></footer>
+<dialog id="dlg" aria-label="App details"></dialog>
+<dialog id="zoom"><img alt="Screenshot enlarged"></dialog>
+
+<script src="apps.js"></script>
+<script>
+var full=SITE.name+(SITE.by?" by "+SITE.by:"");document.title=full+" | Official Website";document.getElementById("nm").textContent=SITE.name;
+document.getElementById("ft").textContent=full+", official website. © "+new Date().getFullYear();
+document.getElementById("hero").style.setProperty("--hero","url("+document.querySelector("#hero img").getAttribute("src")+")");
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function grad(s){s=(s||"#8b5cf6,#800020").split(",");return "linear-gradient(135deg,"+s[0]+","+s[1]+")"}
+function icon(a){return a.icon?'<img src="'+esc(a.icon)+'" alt="">':'<span class="letter">'+esc((a.name||"?").charAt(0).toUpperCase())+'</span>'}
+var cat="All",term="",grid=document.getElementById("grid"),chips=document.getElementById("chips");
+var N=APPS.length;
+if(!N){document.getElementById("q").hidden=true;document.querySelector("#browse .sub").hidden=true;
+grid.innerHTML='<p class="empty">Apps are coming soon. Check back shortly.</p>'}
+else{
+var cats=["All"].concat(APPS.map(function(a){return a.category||"Other"}).filter(function(v,i,s){return s.indexOf(v)===i}));
+function drawChips(){chips.innerHTML="";if(cats.length<3)return;cats.forEach(function(c){var b=document.createElement("button");b.className="chip";b.textContent=c;
+b.setAttribute("aria-pressed",c===cat);b.onclick=function(){cat=c;drawChips();drawGrid()};chips.appendChild(b)})}
+function getBtn(a){return a.link?'<a class="get" href="'+esc(a.link)+'" target="_blank" rel="noopener">Get</a>':'<span class="get soon">Coming soon</span>'}
+var dlg=document.getElementById("dlg"),zoom=document.getElementById("zoom");
+function open(a){var s=(a.screenshots||[]).map(function(u){return '<img src="'+esc(u)+'" alt="Screenshot of '+esc(a.name)+'" loading="lazy">'}).join("");
+dlg.innerHTML='<div class="dh"><div class="ico" style="background:'+grad(a.colors)+'">'+icon(a)+'</div><div><h3>'+esc(a.name)+'</h3><div class="meta">'+esc(a.category||"")+(a.rating?', rated '+esc(a.rating)+' out of 5':'')+'</div>'+getBtn(a)+'</div><button class="x" aria-label="Close">✕</button></div>'+
+(a.description?'<p class="desc">'+esc(a.description)+'</p>':'')+(s?'<div class="shots">'+s+'</div>':'');
+dlg.querySelector(".x").onclick=function(){dlg.close()};
+[].forEach.call(dlg.querySelectorAll(".shots img"),function(im){im.onclick=function(){zoom.querySelector("img").src=im.src;zoom.showModal()}});
+dlg.showModal()}
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+zoom.addEventListener("click",function(){zoom.close()});
+function drawGrid(){grid.innerHTML="";var n=0;
+APPS.forEach(function(a){if((cat!=="All"&&(a.category||"Other")!==cat)||(a.name||"").toLowerCase().indexOf(term)<0)return;n++;
+var c=document.createElement("div");c.className="card";c.tabIndex=0;c.setAttribute("role","button");
+c.innerHTML='<div class="ico" style="background:'+grad(a.colors)+'">'+icon(a)+'</div><h3>'+esc(a.name)+'</h3><div class="meta">'+esc(a.category||"")+(a.rating?', rated '+esc(a.rating)+' out of 5':'')+'</div><div class="row"><span class="meta">Free</span>'+getBtn(a)+'</div>';
+c.addEventListener("click",function(e){if(!e.target.closest(".get"))open(a)});
+c.addEventListener("keydown",function(e){if(e.key==="Enter")open(a)});
+c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+c.style.transform="rotateY("+(x-.5)*18+"deg) rotateX("+(.5-y)*18+"deg) scale(1.03)";c.style.setProperty("--gx",x*100+"%");c.style.setProperty("--gy",y*100+"%")});
+c.addEventListener("pointerleave",function(){c.style.transform=""});
+grid.appendChild(c)});
+if(!n)grid.innerHTML='<p class="empty">No apps match that search.</p>'}
+document.getElementById("q").addEventListener("input",function(e){term=e.target.value.toLowerCase();drawGrid()});
+drawChips();drawGrid();
+
+if(N>=3){
+var sec=document.getElementById("shelf");sec.hidden=false;
+var ring=document.getElementById("ring"),rw=document.getElementById("rw"),ang=0,vel=.25,drag=false,lx=0;
+APPS.forEach(function(a){var p=document.createElement("div");p.className="panel";p.style.background=grad(a.colors);
+p.innerHTML=(a.icon?'<img src="'+esc(a.icon)+'" alt="" style="position:absolute;inset:0">':'<b class="letter">'+esc(a.name.charAt(0).toUpperCase())+'</b>')+'<span style="position:relative;text-shadow:0 1px 6px rgba(0,0,0,.7)">'+esc(a.name)+'</span>';
+if(a.icon){p.style.justifyContent="flex-end";p.style.paddingBottom="12px"}ring.appendChild(p)});
+function layout(){var r=Math.max(150/(2*Math.tan(Math.PI/N))+20,innerWidth<600?200:260);
+[].forEach.call(ring.children,function(p,i){p.style.transform="rotateY("+i*360/N+"deg) translateZ("+r+"px)"})}
+layout();addEventListener("resize",layout);
+rw.addEventListener("pointerdown",function(e){drag=true;lx=e.clientX;rw.setPointerCapture(e.pointerId)});
+rw.addEventListener("pointermove",function(e){if(!drag)return;vel=(e.clientX-lx)*.4;ang+=vel;lx=e.clientX});
+["pointerup","pointercancel"].forEach(function(n){rw.addEventListener(n,function(){drag=false})});
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+(function loop(){if(!drag){vel+=((still?0:.25)-vel)*.03;ang+=vel}
+ring.style.transform="rotateX(-8deg) rotateY("+ang+"deg)";requestAnimationFrame(loop)})();
+}
+}
+</script>
+</body>
+</html>
